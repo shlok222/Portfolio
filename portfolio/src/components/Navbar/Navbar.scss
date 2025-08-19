@@ -1,0 +1,89 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 999;
+  background: rgba(10, 25, 47, 0.95);
+  backdrop-filter: blur(10px);
+
+  .navbar-container {
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo {
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+
+      li {
+        padding: 0 1rem;
+
+        a {
+          color: #fff;
+          text-decoration: none;
+          font-size: 1.2rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.3s ease;
+
+          &:hover {
+            color: #00f7ff;
+          }
+        }
+      }
+    }
+
+    .hamburger {
+      display: none;
+      color: #fff;
+      cursor: pointer;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    .navbar-container {
+      .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: rgba(10, 25, 47, 0.95);
+        width: 100%;
+        height: calc(100vh - 80px);
+        transition: 0.3s;
+        padding: 2rem 0;
+
+        &.active {
+          left: 0;
+        }
+
+        li {
+          padding: 1.5rem 0;
+        }
+      }
+
+      .hamburger {
+        display: block;
+        font-size: 1.8rem;
+      }
+    }
+  }
+}
+
+
